@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"><title>Battery Buddies</title><link rel="stylesheet" href="panel.css"></head>
+<body><main id="card" class="card">
+<section id="scene"><canvas id="big" role="img"></canvas><div class="seg small" id="preview" role="radiogroup" aria-label="Preview"><i></i><button data-v="now">Now</button><button data-v="charging">Charging</button><button data-v="low">Low</button></div></section>
+<section id="words"><header><b id="name"></b><span id="style"></span><span id="line"></span><button id="why" aria-label="How this time is worked out" title="How this time is worked out"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.600"/><path d="M8 7.300v3.600M8 5v.1"/></svg></button></header><p id="desc"></p></section>
+<section id="quick">
+<button class="tile" id="saver" aria-pressed="false" title="Windows’ own Battery Saver"><span class="dot" style="--on:#34c759"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20c0-9 5-15 17-16 1 11-5 16-13 14.500L5 22z"/></svg></span><span><b>Battery Saver</b><small></small></span></button>
+<button class="tile" id="lid" aria-pressed="false" title="Keeps your PC working when you shut it. Stops under 15% or if it gets hot. Keep it somewhere with air around it, not in a bag."><span class="dot" style="--on:#ff9f43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2.500 18.500h19"/></svg></span><span><b>Lid closed</b><small></small></span></button></section>
+<p id="trouble" role="status"></p>
+<div class="seg" id="pages" role="tablist"><i></i><button role="tab" data-v="characters"></button><button role="tab" data-v="settings">Settings</button></div>
+<section id="body"><div id="characters" class="page"></div><div id="settings" class="page"></div><div id="story" class="page"></div></section>
+</main><script src="buddies.js"></script><script src="stage.js"></script><script src="panel.js"></script></body></html>

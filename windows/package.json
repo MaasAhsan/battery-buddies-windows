@@ -1,0 +1,63 @@
+{
+  "name": "battery-buddies-windows",
+  "productName": "Battery Buddies",
+  "version": "2.3.0",
+  "private": true,
+  "description": "A small character on your taskbar that shows your battery",
+  "author": "Battery Buddies for Windows",
+  "main": "app/main.js",
+  "scripts": {
+    "prepare-art": "node tools/prepare.js",
+    "helper": "cargo build --release --target x86_64-pc-windows-gnu --manifest-path helper/Cargo.toml",
+    "start": "electron .",
+    "test": "node --test test/forecast.test.js test/app.test.js",
+    "build": "npm run prepare-art && npm run helper && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@fontsource/nunito": "^6.0.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "build": {
+    "appId": "local.batterybuddies.windows",
+    "productName": "Battery Buddies",
+    "files": [
+      "app/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "helper/target/x86_64-pc-windows-gnu/release/buddy-helper.exe",
+        "to": "buddy-helper.exe"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Battery-Buddies-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    },
+    "portable": {
+      "artifactName": "Battery-Buddies-Portable-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "publish": null
+  }
+}

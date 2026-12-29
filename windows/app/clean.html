@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"><title>Cleaning the keyboard</title>
+<style>@font-face{font-family:Buddy;src:url(buddy.woff2);font-weight:800}
+html,body{margin:0;height:100%;background:#000;color:#f1eee8;font:17px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;user-select:none;cursor:default}
+main{height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:in .5s cubic-bezier(.2,.8,.2,1)}main.on{display:flex}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+canvas{width:332px;height:243px}h1{font-size:34px;font-weight:600;margin:14px 0 0}p{margin:8px 0 0;opacity:.72;font-variant-numeric:tabular-nums}
+#ring{position:relative;margin-top:34px}button{font:600 19px "Segoe UI",system-ui;width:220px;height:56px;border:0;border-radius:28px;background:#f1eee8;color:#000;cursor:pointer;transition:transform .15s,background .15s,opacity .2s}button:hover{background:#fff;transform:scale(1.03)}button:active{transform:scale(.97)}
+#time{width:220px;height:4px;border-radius:2px;background:#3b393d;margin:22px auto 0;overflow:hidden}#time i{display:block;height:100%;background:#f1eee8;border-radius:2px;transform-origin:left}
+small{font-size:13px;margin-top:20px;opacity:.6}.back button,.back small,.back #time{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body><main id="m"><canvas id="c" aria-hidden="true"></canvas><h1 id="h" aria-live="assertive">Your keyboard is off</h1><p id="p"></p><div id="time"><i></i></div><div id="ring"><button id="done">Done</button></div><small>Can’t click? Hold Esc for 3 seconds. Ctrl + Alt + Del still works.</small></main>
+<script src="buddies.js"></script><script src="stage.js"></script><script src="clean.js"></script></body></html>
